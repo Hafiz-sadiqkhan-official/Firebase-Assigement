@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Login System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter}
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+}
+.card{
+  width:380px;
+  background:#fff;
+  border-radius:12px;
+  padding:30px;
+  box-shadow:0 10px 40px rgba(0,0,0,.2);
+  text-align:center;
+}
+h2{margin-bottom:20px}
+input,button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:8px;
+  font-size:15px;
+}
+input{border:1px solid #ccc}
+button{
+  border:none;
+  cursor:pointer;
+  background:#667eea;
+  color:#fff;
+}
+button:hover{background:#5a67d8}
+.social{
+  background:#fff;
+  color:#000;
+  border:1px solid #ccc;
+}
+.hidden{display:none}
+.back{
+  background:#eee;
+  color:#333;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<!-- ========== METHOD SELECT SCREEN ========== -->
+<div id="methodScreen">
+  <h2>Login / Signup</h2>
+  <button onclick="showEmail()">📧 Continue with Email</button>
+  <button onclick="googleLogin()" class="social" id="googleBtn">🔵 Continue with Google</button>
+  <button onclick="showPhone()">📱 Continue with Phone</button>
+</div>
+
+<!-- ========== EMAIL SCREEN ========== -->
+<div id="emailScreen" class="hidden">
+  <h2>Email Login</h2>
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button id="loginBtn">Login</button>
+  <button id="signupBtn">Signup</button>
+  <button id="verifyBtn">Send Verification Email</button>
+  <button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- ========== PHONE SCREEN ========== -->
+<div id="phoneScreen" class="hidden">
+  <h2>Phone Login</h2>
+  <input id="phone" type="text" placeholder="+923001234567">
+  <div id="recaptcha-container"></div>
+  <button id="phoneBtn">Send OTP</button>
+  <button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- ========== LOGOUT ========== -->
+<div style="margin-top:15px;">
+  <button id="logoutBtn">Logout</button>
+</div>
+
+</div>
+
+<script>
+const methodScreen = document.getElementById("methodScreen");
+const emailScreen = document.getElementById("emailScreen");
+const phoneScreen = document.getElementById("phoneScreen");
+
+function showEmail(){
+  methodScreen.classList.add("hidden");
+  emailScreen.classList.remove("hidden");
+}
+
+function showPhone(){
+  methodScreen.classList.add("hidden");
+  phoneScreen.classList.remove("hidden");
+}
+
+function goBack(){
+  emailScreen.classList.add("hidden");
+  phoneScreen.classList.add("hidden");
+  methodScreen.classList.remove("hidden");
+}
+</script>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
